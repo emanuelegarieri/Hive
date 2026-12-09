@@ -12,11 +12,17 @@ func main() {
 		fmt.Println()
 		fmt.Fprintln(os.Stderr, "Decoder usage:")
 		fmt.Fprintln(os.Stderr, `go run . "[5 #][5 -_]-[5 #]"`)
+		fmt.Fprintln(os.Stderr, `go run . -server`)
 		os.Exit(1)
 	}
 
+	if os.Args[1] == "-server" {
+		server.Start()
+		return
+	}
+
 	result, code := decoder.Decoder(os.Args[1])
-	server.Start()
+
 	switch code {
 	case 0:
 		fmt.Println(result)
