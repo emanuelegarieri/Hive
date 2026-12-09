@@ -8,6 +8,7 @@ import (
 )
 
 func Start() {
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 	http.HandleFunc("/decoder", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -51,6 +52,7 @@ func Start() {
 			http.Error(w, "Could not load page", http.StatusInternalServerError)
 			return
 		}
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		page.Execute(w, nil)
 		if err != nil {
 			fmt.Println(err)

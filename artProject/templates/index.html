@@ -1,10 +1,22 @@
-<main>
-    <h1>Art Decoder</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Art Decoder</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
 
-    <form action="/decoder" method="post">
-        <label for="encoded">Encoded art</label>
-        <textarea id="encoded" name="encoded" rows="8" cols="60"></textarea>
-        <button type="submit">Decode</button>
+<body>
+    <main>
+        <h1>Art Decoder</h1>
+
+        <form action="/decoder" method="post">
+            <label for="encoded">Encoded art</label>
+            <textarea id="encoded" name="encoded" rows="8" cols="60"></textarea>
+            <button type="submit">Decode</button>
+        </form>
+
         <pre>{{.}}</pre>
-    </form>
-</main>
+    </main>
+</body>
+</html>
