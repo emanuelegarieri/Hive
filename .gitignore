@@ -16,3 +16,8 @@
 # Local project artifacts
 stats.csv
 notes.go
+
+# Compiled binaries
+cyphertool
+notestool
+stats.csv

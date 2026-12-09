@@ -1,0 +1,12 @@
+Passenger: Jane Doe
+Flight: BA249
+
+Departure: Los Angeles International Airport
+Departure date: 05 Apr 2007
+Departure time: 12:30PM (-02:00)
+
+Arrival: London Heathrow Airport
+Arrival date: 06 Apr 2007
+Arrival time: 06:15 (+00:00)
+
+Thank you for booking with us.
