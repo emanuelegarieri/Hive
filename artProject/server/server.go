@@ -7,18 +7,19 @@ import (
 	"net/http"
 )
 
+// Start: "Get ready, guys! Something is coming!"
 func Start() {
 
-	// Handle: "Be ready man! Something is coming!
-	// What if the the human on the webpage wants something from /static/. What do we do?"
-	// StripPrefix: "Don't ask me, I remove /static/ from the URL. FileServer knows what to do"
+	// Handle: "First things first! We have static files to serve.
+	// Let's figure out how to deal with them!"
+	// StripPrefix: "Don't look at me, I just remove /static/ from the URL. FileServer knows what to do"
 	// FileServer: "I'll find the file and send it back. Where is it?"
 	// Dir: "It's right there in the static folder, you mor**!"
 	// The URL path and the local folder may have different names
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 
-	// HandleFunc: "Alright, guys! What if someone wants to open our website?"
-	// func: "Don't worry! I'll take care of the homepage!"
+	// HandleFunc: "Alright, homepage team! What if someone wants to open our website?"
+	// func: "Don't worry! I'll take care of it!"
 	// w: "Great! I can talk to the browser!"
 	// r: "I'll read what the browser is asking for..."
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -72,14 +73,13 @@ func Start() {
 		}
 	})
 
-	// HandleFunc: "Wait, guys! What if the human actually wants to decode something?"
-	// func: "I've got a plan for that too!"
+	// HandleFunc: "Alright, decoder team! Are we ready in case the human actually wants to decode something?"
+	// func: "I've got a plan for that!"
 	// w: "Here I am again!"
 	// r: "Oh God... you again?"
 	http.HandleFunc("/decoder", func(w http.ResponseWriter, r *http.Request) {
 
-		// r: "Hey, what if he's not using POST?"
-		// func: "We only accept POST here. Reject it!"
+		// r: "OK, so if I get a POST, I'll take whatever is written in the encoded field."
 		if r.Method != http.MethodPost {
 
 			// w: "Umm...  I can say "sorry, but your method is not allowed.
@@ -129,15 +129,15 @@ func Start() {
 		// if you allow me...
 		err = page.Execute(w, art)
 
-		// w: "I do! But if YOU mess something up, report the error to the server console, not to the browser!
-		// I've already sold him my 200 OK!"
+		// w: "Good news, mate! Everything went well! Here's your 200 OK!
+		// Hold it tight, because there's no going back now!"
 		if err != nil {
 			fmt.Println(err)
 		}
 	})
 
 	// Start: "Alright, everybody knows what to do. Are we ready?"
-	// fmt: "Let me first announce the human where is the big opening!"
+	// fmt: "Let me tell the human where the grand opening is!"
 	fmt.Println("Starting server on http://localhost:8080")
 
 	// Start: "Damn! OK... open the doors!"
