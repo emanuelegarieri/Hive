@@ -129,8 +129,7 @@ func Start() {
 		// if you allow me...
 		err = page.Execute(w, art)
 
-		// w: "I do! But if YOU mess something up, report the error
-		// to the server console, not to the browser!
+		// w: "I do! But if YOU mess something up, report the error to the server console, not to the browser!
 		// I've already sold him my 200 OK!"
 		if err != nil {
 			fmt.Println(err)
