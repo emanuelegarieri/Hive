@@ -1,0 +1,4 @@
+Hive	        ~/pull-github.sh
+Hive	        ~/sync-github.sh
+Windows	        git pull --ff-only
+Windows	        git add . + git commit + git push
