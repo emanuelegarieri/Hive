@@ -1,4 +1,14 @@
-Hive	        ~/pull-github.sh
-Hive	        ~/sync-github.sh
-Windows	        git pull --ff-only
-Windows	        git add . + git commit + git push
+GitHub
+cd ~/Hive
+git pull
+git status
+git add percorso/del/file
+git commit -m "Update project"
+git push
+
+Per Gitea
+cd ~/Hive/artProject/decoder
+git status
+git add .
+git commit -m "Update decoder"
+git push
