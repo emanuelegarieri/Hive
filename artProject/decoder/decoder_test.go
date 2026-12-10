@@ -94,7 +94,7 @@ oOOOOOO OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO OOOOOOo
                    ""ooooooooo""`},
 	}
 	for _, c := range cases {
-		if got, _ := decoder(c.got); got != c.want {
+		if got, _ := Decoder(c.got); got != c.want {
 			t.Errorf("decoder(%q) = %q, want %q", c.got, got, c.want)
 		}
 	}

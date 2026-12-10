@@ -119,9 +119,9 @@ func Start() {
 		// w: "Yes and hold my tea, r! First of all, I need to tell the browser that we're speaking HTML!"
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
-		// w: "And.. good news, mate! I will tell that everything went well... Here's your "200 OK"!
+		// w: "And.. good news, mate! I will tell that everything went well... Here's your 202 Accepted!"
 		// And hold it tight cause I don't go back from now on!"
-		w.WriteHeader(http.StatusOK)
+		w.WriteHeader(http.StatusAccepted)
 
 		// Execute: "Sure thing, w! While you're busy talking,
 		// I have to do all the work for you!
@@ -129,8 +129,8 @@ func Start() {
 		// if you allow me...
 		err = page.Execute(w, art)
 
-		// w: "Good news, mate! Everything went well! Here's your 200 OK!
-		// Hold it tight, because there's no going back now!"
+		// w: "I do! But if YOU mess something up, report the error to the server console, not to the browser!
+		// I've already sold him my 202 Accepted!"
 		if err != nil {
 			fmt.Println(err)
 		}

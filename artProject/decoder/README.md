@@ -1,37 +1,51 @@
 # Art Decoder
 
-A command-line tool that expands run-length encoded text into text-based art.
+The idea of this project is to take an encoded string and convert it into text-based art using Go.
 
-## Requirements
+## Setup
 
-Go installed. The project uses only the Go standard library.
+You need Go installed on your computer. Clone the repository and open the project folder in your terminal.
 
-## Usage
+No external packages are needed.
 
-Run the tool from this directory with one encoded string:
+## How to use it
 
-```text
+Run the program with one argument containing the encoded string.
+
+```bash
 go run . "[5 #][5 -_]-[5 #]"
 ```
 
-Output:
+The result will be:
 
 ```text
 #####-_-_-_-_-_-#####
 ```
 
-## Encoding format
+## How it works
 
-A group has the form `[count text]`. The count is a non-negative whole number. A single space separates it from the text to repeat; any additional spaces belong to that text.
+The decoder looks for groups inside square brackets. The first number tells us how many times we need to repeat the string after the first space.
 
-For example, `ABC[3 de]FG` becomes `ABCdededeFG`. Groups may be adjacent. Text outside groups, including newlines, is copied unchanged.
+Everything outside the brackets is copied without changes, including spaces and newlines.
 
-## Errors
+If the number is zero, nothing is added to the result.
 
-An incorrect number of arguments displays the usage and exits with code `1`. A malformed group displays `Error` and exits with code `1`.
+## Error handling
 
-Groups are malformed when the count is invalid, the separating space or text is missing, or brackets are unbalanced or nested.
+The program checks the number of arguments and displays the usage instructions if needed.
 
-## Tests
+If something is wrong with the encoded string, the program prints `Error` and exits with code 1.
 
-Run `go test ./...` from this directory. The decoder tests cover short strings and multiline art.
+## Testing
+
+To test the decoder, run:
+
+```bash
+go test ./decoder -v
+```
+
+The tests compare the decoded strings with the expected results, including multiline art.
+
+## Bonuses
+
+No additional bonuses have been implemented.

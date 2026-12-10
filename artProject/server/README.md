@@ -1,37 +1,58 @@
-# Art Decoder
+# Art Interface
 
-A command-line tool that expands run-length encoded text into text-based art.
+The idea of this project is to give the Art Decoder a web interface instead of using only the terminal.
 
-## Requirements
+## Setup
 
-Go installed. The project uses only the Go standard library.
+You need Go installed on your computer and a web browser.
 
-## Usage
+Clone the repository and open the project folder in your terminal. No external packages are needed.
 
-Run the tool from this directory with one encoded string:
+## How to use it
 
-```text
-go run . "[5 #][5 -_]-[5 #]"
+Start the server:
+
+```bash
+go run . -server
 ```
 
-Output:
+Open http://localhost:8080 in your browser.
 
-```text
-#####-_-_-_-_-_-#####
+Write or paste an encoded string into the text area and press Decode. The decoded art will be displayed on the page.
+
+## How it works
+
+The server is written in Go and has three handlers:
+
+- `/` to display the homepage.
+- `/decoder` to receive and decode the input.
+- `/static/` to serve the CSS file.
+
+The homepage uses GET, while the HTML form uses POST to send the encoded string to the server.
+
+The server uses the existing Decoder function and puts the result into the HTML template.
+
+## Error handling
+
+The server returns different HTTP status codes depending on what happens:
+
+- 200: Homepage loaded.
+- 202: Decoding successful.
+- 400: Invalid encoded string.
+- 404: Page not found.
+- 405: Method not allowed.
+- 500: Internal server error when loading the template.
+
+## Testing
+
+Start the server and open another terminal to run:
+
+```bash
+go test ./server -v -count=1
 ```
 
-## Encoding format
+The tests check the homepage, successful decoding and invalid encoded strings.
 
-A group has the form `[count text]`. The count is a non-negative whole number. A single space separates it from the text to repeat; any additional spaces belong to that text.
+## Additional features
 
-For example, `ABC[3 de]FG` becomes `ABCdededeFG`. Groups may be adjacent. Text outside groups, including newlines, is copied unchanged.
-
-## Errors
-
-An incorrect number of arguments displays the usage and exits with code `1`. A malformed group displays `Error` and exits with code `1`.
-
-Groups are malformed when the count is invalid, the separating space or text is missing, or brackets are unbalanced or nested.
-
-## Tests
-
-Run `go test ./...` from this directory. The decoder tests cover short strings and multiline art.
+The original command-line decoder is still available. The web interface uses an external CSS file and works without JavaScript.
