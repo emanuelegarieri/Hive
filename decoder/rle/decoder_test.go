@@ -1,4 +1,4 @@
-package decoder
+package rle
 
 import "testing"
 
