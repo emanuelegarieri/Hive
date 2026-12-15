@@ -1,9 +1,9 @@
 package server
 
 import (
-	"artProject/decoder"
 	"fmt"
 	"html/template"
+	"interface/decoder"
 	"net/http"
 )
 

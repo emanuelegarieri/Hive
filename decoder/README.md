@@ -41,7 +41,7 @@ If something is wrong with the encoded string, the program prints `Error` and ex
 To test the decoder, run:
 
 ```bash
-go test ./decoder -v
+go test ./... -v
 ```
 
 The tests compare the decoded strings with the expected results, including multiline art.

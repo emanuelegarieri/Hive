@@ -1,9 +1,9 @@
 package main
 
 import (
-	"artProject/decoder"
-	"artProject/server"
 	"fmt"
+	"interface/decoder"
+	"interface/server"
 	"os"
 )
 

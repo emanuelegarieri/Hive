@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"github.com/emanuelegarieri/Hive/decoder/rle"
 	"os"
 )
 
@@ -13,7 +12,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	result, code := rle.Decoder(os.Args[1])
+	result, code := Decoder(os.Args[1])
 	if code != 0 {
 		fmt.Fprintln(os.Stderr, "Error")
 		os.Exit(1)
