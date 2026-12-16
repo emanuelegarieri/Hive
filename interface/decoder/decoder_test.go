@@ -2,10 +2,21 @@ package decoder
 
 import "testing"
 
-func TestDecoder(t *testing.T) {
-	cases := []struct{ got, want string }{
+// TestDecode verifies the expansion of valid encoded text.
+func TestDecode(t *testing.T) {
+	cases := []struct {
+		input string
+		want  string
+	}{
 		{"[5 #][5 -_]-[5 #]", "#####-_-_-_-_-_-#####"},
 		{"ABC[10 D]EFG", "ABCDDDDDDDDDDEFG"},
+		{"", ""},
+		{"ABC", "ABC"},
+		{"[0 a]", ""},
+		{"[1 a]", "a"},
+		{"[6 è]", "èèèèèè"},
+		{"[6  ]", "      "},
+		{"[6 a]\n[6 b]", "aaaaaa\nbbbbbb"},
 		{`[18  ][7 l][19  ][7 h]
 [18  ]l[5 :]l[19  ]h[5 :]h
 [18  ]l[5 :]l[19  ]h[5 :]h
@@ -93,9 +104,44 @@ oOOOOOO OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO OOOOOOo
               *OOOOOOOOOOOOOOOOOOOOO*
                    ""ooooooooo""`},
 	}
+
 	for _, c := range cases {
-		if got, _ := Decoder(c.got); got != c.want {
-			t.Errorf("decoder(%q) = %q, want %q", c.got, got, c.want)
+		got, code := Decode(c.input)
+
+		if code != 0 || got != c.want {
+			t.Errorf("Decode(%q) = (%q, %d), want (%q, 0)",
+				c.input, got, code, c.want)
+		}
+	}
+}
+
+// TestEncode verifies the compression of repeated characters.
+func TestEncode(t *testing.T) {
+	cases := []struct {
+		input string
+		want  string
+	}{
+		{"", ""},
+		{"a", "a"},
+		{"aaaaa", "aaaaa"},
+		{"aaaaaa", "[6 a]"},
+		{"######", "[6 #]"},
+		{"aaaaaabbb", "[6 a]bbb"},
+		{"èèè", "èèè"},
+		{"èèèèèè", "[6 è]"},
+		{"aaaaaabbbbbb", "[6 a][6 b]"},
+		{"ABC", "ABC"},
+		{"aaaaaaaaaa", "[10 a]"},
+		{"      ", "[6  ]"},
+		{"aaaaaa\nbbbbbb", "[6 a]\n[6 b]"},
+	}
+
+	for _, c := range cases {
+		got, code := Encode(c.input)
+
+		if code != 0 || got != c.want {
+			t.Errorf("Encode(%q) = (%q, %d), want (%q, 0)",
+				c.input, got, code, c.want)
 		}
 	}
 }

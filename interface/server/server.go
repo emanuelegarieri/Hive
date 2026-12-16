@@ -92,7 +92,7 @@ func Start() {
 
 		// func: "Yes, and then you give me that string, and I'll send it to our Decoder"
 		// Decoder: "I can just run the code and give back the decoded art and a code..."
-		art, code := decoder.Decoder(encoded)
+		art, code := decoder.Decode(encoded)
 
 		// func: "Good, so we can know if everythng went well!"
 		if code != 0 {

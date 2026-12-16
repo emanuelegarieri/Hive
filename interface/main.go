@@ -1,11 +1,13 @@
+// Package main provides the CLI and web interface.
 package main
 
 import (
 	"fmt"
-	"interface/decoder"
-	"interface/server"
 	"io"
 	"os"
+
+	"interface/decoder"
+	"interface/server"
 )
 
 func main() {
@@ -14,13 +16,11 @@ func main() {
 	var result string
 	var code int
 
-	// Start server
 	if len(os.Args) == 2 && os.Args[1] == "-server" {
 		server.Start()
 		return
 	}
 
-	// Read input from arguments or stdin
 	switch len(os.Args) {
 	case 3:
 		input = os.Args[1]
@@ -28,6 +28,10 @@ func main() {
 
 	case 2:
 		operation = os.Args[1]
+
+		if operation != "encode" && operation != "decode" {
+			usage()
+		}
 
 		data, err := io.ReadAll(os.Stdin)
 		if err != nil {
@@ -38,36 +42,34 @@ func main() {
 		input = string(data)
 
 	default:
-		fmt.Fprintln(os.Stderr, "Decoder usage:")
-		fmt.Fprintln(os.Stderr, `go run . "[5 #]" decode`)
-		fmt.Fprintln(os.Stderr, `go run . "#####" encode`)
-		fmt.Fprintln(os.Stderr, `go run . decode < input.txt`)
-		fmt.Fprintln(os.Stderr, `go run . encode < input.txt`)
-		fmt.Fprintln(os.Stderr, `go run . -server`)
-		os.Exit(1)
+		usage()
 	}
 
-	// Select operation
 	switch operation {
 	case "decode":
-		result, code = decoder.Decoder(input)
+		result, code = decoder.Decode(input)
 
 	case "encode":
-		result, code = decoder.Encoder(input)
+		result, code = decoder.Encode(input)
 
 	default:
-		fmt.Fprintln(os.Stderr, "Invalid operation")
-		os.Exit(1)
+		usage()
 	}
 
-	// Handle result
-	switch code {
-	case 0:
-		fmt.Println(result)
-		os.Exit(0)
-
-	case 1:
+	if code != 0 {
 		fmt.Fprintln(os.Stderr, "Error")
 		os.Exit(1)
 	}
+
+	fmt.Println(result)
+}
+
+func usage() {
+	fmt.Fprintln(os.Stderr, "Decoder usage:")
+	fmt.Fprintln(os.Stderr, `go run . "[6 #]" decode`)
+	fmt.Fprintln(os.Stderr, `go run . "######" encode`)
+	fmt.Fprintln(os.Stderr, `go run . decode < input.txt`)
+	fmt.Fprintln(os.Stderr, `go run . encode < input.txt`)
+	fmt.Fprintln(os.Stderr, `go run . -server`)
+	os.Exit(1)
 }

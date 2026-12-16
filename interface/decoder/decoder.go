@@ -1,3 +1,4 @@
+// Package decoder provides functions for encoding and decoding text.
 package decoder
 
 import (
@@ -6,26 +7,27 @@ import (
 	"strings"
 )
 
-func Decoder(input string) (string, int) {
-	var result string
+// Decode expands encoded text into its original representation.
+func Decode(input string) (string, int) {
 	var builder strings.Builder
-	var tracker int
+	var pos int
 
-	compiler := regexp.MustCompile(`\[\d+ [^\]\[]+\]`)
-	matches := compiler.FindAllStringIndex(input, -1)
+	pattern := regexp.MustCompile(`\[\d+ [^\]\[]+\]`)
+	matches := pattern.FindAllStringIndex(input, -1)
 
-	for i := range matches {
+	for _, match := range matches {
+		start, end := match[0], match[1]
 
-		// add potential free text out of the boxes
-		if tracker != matches[i][0] {
-			builder.WriteString(input[tracker:matches[i][0]])
+		if pos != start {
+			builder.WriteString(input[pos:start])
 		}
 
-		start, end := matches[i][0], matches[i][1]     // where the [..] block starts and ends
-		inside := input[start+1 : end-1]               // what is inside the block
-		countText, text, _ := strings.Cut(inside, " ") // what are the real <count> and <string>
+		inside := input[start+1 : end-1]
+
+		// The regular expression guarantees that the separator exists.
+		countText, text, _ := strings.Cut(inside, " ")
+
 		times, err := strconv.Atoi(countText)
-		// <count> is not a whole number of 0 or more
 		if err != nil || times < 0 {
 			return "", 1
 		}
@@ -33,28 +35,30 @@ func Decoder(input string) (string, int) {
 		for range times {
 			builder.WriteString(text)
 		}
-		tracker = matches[i][1]
+
+		pos = end
 	}
 
-	if tracker != len(input) {
-		builder.WriteString(input[tracker:])
+	if pos != len(input) {
+		builder.WriteString(input[pos:])
 	}
-	result = builder.String()
-	// <count> and <string> aren't separated by a single space
-	// <string> is empty
-	// the square brackets are unbalanced or nested
+
+	result := builder.String()
+
+	// Remaining brackets indicate malformed encoding.
 	if strings.Contains(result, "[") || strings.Contains(result, "]") {
 		return "", 1
 	}
+
 	return result, 0
 }
 
-func Encoder(input string) (string, int) {
+// Encode compresses sequences of more than five identical characters.
+func Encode(input string) (string, int) {
 	var result string
 	chars := []rune(input)
 
 	for i := 0; i < len(chars); {
-
 		count := 1
 		c := chars[i]
 
@@ -68,9 +72,9 @@ func Encoder(input string) (string, int) {
 
 		if count > 5 {
 			times := strconv.Itoa(count)
-			result = result + "[" + times + " " + string(c) + "]"
+			result += "[" + times + " " + string(c) + "]"
 		} else {
-			result = result + input[i:i+count]
+			result += string(chars[i : i+count])
 		}
 
 		i += count

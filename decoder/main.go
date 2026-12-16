@@ -1,22 +1,66 @@
+// Package main provides a command-line tool for encoding and decoding text.
 package main
 
 import (
 	"fmt"
+	"io"
 	"os"
 )
 
 func main() {
-	if len(os.Args) != 2 {
-		fmt.Fprintln(os.Stderr, "Decoder usage:")
-		fmt.Fprintln(os.Stderr, `go run . "[5 #][5 -_]-[5 #]"`)
-		os.Exit(1)
+	var input string
+	var operation string
+	var result string
+	var code int
+
+	switch len(os.Args) {
+	case 3:
+		input = os.Args[1]
+		operation = os.Args[2]
+
+	case 2:
+		operation = os.Args[1]
+
+		if operation != "encode" && operation != "decode" {
+			usage()
+		}
+
+		data, err := io.ReadAll(os.Stdin)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+
+		input = string(data)
+
+	default:
+		usage()
 	}
 
-	result, code := Decoder(os.Args[1])
+	switch operation {
+	case "decode":
+		result, code = Decode(input)
+
+	case "encode":
+		result, code = Encode(input)
+
+	default:
+		usage()
+	}
+
 	if code != 0 {
 		fmt.Fprintln(os.Stderr, "Error")
 		os.Exit(1)
 	}
 
 	fmt.Println(result)
+}
+
+func usage() {
+	fmt.Fprintln(os.Stderr, "Decoder usage:")
+	fmt.Fprintln(os.Stderr, `go run . "[6 #]" decode`)
+	fmt.Fprintln(os.Stderr, `go run . "######" encode`)
+	fmt.Fprintln(os.Stderr, `go run . decode < input.txt`)
+	fmt.Fprintln(os.Stderr, `go run . encode < input.txt`)
+	os.Exit(1)
 }

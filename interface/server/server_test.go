@@ -5,44 +5,52 @@ import (
 	"testing"
 )
 
+// TestHomepage verifies that the homepage returns status 200.
 func TestHomepage(t *testing.T) {
 	response, err := http.Get("http://localhost:8080/")
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer response.Body.Close()
+
+	defer func() {
+		if err := response.Body.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
 
 	if response.StatusCode != http.StatusOK {
-		t.Errorf("Expected 200, got %d", response.StatusCode)
+		t.Errorf("GET / = %d, want %d",
+			response.StatusCode, http.StatusOK)
 	}
 }
 
+// TestDecoder verifies the HTTP status returned for encoded input.
 func TestDecoder(t *testing.T) {
-	response, err := http.PostForm(
-		"http://localhost:8080/decoder",
-		map[string][]string{"encoded": {"[5 #]"}},
-	)
-	if err != nil {
-		t.Fatal(err)
+	cases := []struct {
+		input string
+		want  int
+	}{
+		{"[5 #]", http.StatusAccepted},
+		{"[abc #]", http.StatusBadRequest},
 	}
-	defer response.Body.Close()
 
-	if response.StatusCode != http.StatusAccepted {
-		t.Errorf("Expected 202, got %d", response.StatusCode)
-	}
-}
+	for _, c := range cases {
+		response, err := http.PostForm(
+			"http://localhost:8080/decoder",
+			map[string][]string{"encoded": {c.input}},
+		)
+		if err != nil {
+			t.Error(err)
+			continue
+		}
 
-func TestInvalidDecoder(t *testing.T) {
-	response, err := http.PostForm(
-		"http://localhost:8080/decoder",
-		map[string][]string{"encoded": {"[abc #]"}},
-	)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer response.Body.Close()
+		if response.StatusCode != c.want {
+			t.Errorf("POST /decoder (%q) = %d, want %d",
+				c.input, response.StatusCode, c.want)
+		}
 
-	if response.StatusCode != http.StatusBadRequest {
-		t.Errorf("Expected 400, got %d", response.StatusCode)
+		if err := response.Body.Close(); err != nil {
+			t.Error(err)
+		}
 	}
 }
